@@ -18,6 +18,10 @@
 /* Environment options */
 
 #define CFG_EXTRA_ENV_SETTINGS \
+	"pxefile_addr_r=0x30000000\0" \
+	"kernel_addr_r=0x31000000\0" \
+	"ramdisk_addr_r=0x34000000\0" \
+	"fdt_addr_r=0x40000000\0" \
 	"PS1=[LPi4A]# \0"
 
 #endif /* __TH1520_LPI4A_H */
