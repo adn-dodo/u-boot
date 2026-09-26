@@ -119,6 +119,15 @@ config SPL_ZERO_MEM_BEFORE_USE
 	  Zero stack/GD/malloc area in SPL before using them, this is needed for
 	  Sifive core devices that uses L2 cache to store SPL.
 
+config SPL_KEEP_PARTITION_TABLE_FREE
+	bool
+	depends on SPL
+	help
+	  Some boot ROMs run SPL from the first sector of a disk, which also
+	  holds the partition table. Place the code that follows the start
+	  code at offset 0x400, so that bytes 440 to 1023 of SPL stay empty
+	  for an MBR or a GPT header.
+
 # board-specific options below
 source "board/andestech/ae350/Kconfig"
 source "board/andestech/voyager/Kconfig"

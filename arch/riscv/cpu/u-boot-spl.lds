@@ -19,6 +19,9 @@ SECTIONS
 	__image_copy_start = ADDR(.text);
 	.text : {
 		arch/riscv/cpu/start.o	(.text)
+#ifdef CONFIG_SPL_KEEP_PARTITION_TABLE_FREE
+		. = 0x400;
+#endif
 		*(.text*)
 	} > .spl_mem
 
