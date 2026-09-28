@@ -36,6 +36,7 @@ static inline void sync(void)
 #define __raw_readq(a)			__arch_getq(a)
 
 /* adding for cadence_qspi_apb.c */
+#define memset_io(c, v, l)		memset((void *)(c), (v), (l))
 #define memcpy_fromio(a, c, l)		memcpy((a), (c), (l))
 #define memcpy_toio(c, a, l)		memcpy((c), (a), (l))
 
